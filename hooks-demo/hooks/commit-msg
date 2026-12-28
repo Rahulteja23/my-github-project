@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+subject=$(head -n 1 "$1" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+if [ "${#subject}" -lt 10 ]; then
+    echo "Blocked: use at least 10 characters in the subject."
+    exit 1
+fi
+echo "Commit message check passed."

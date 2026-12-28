@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+changes=$(git diff --cached --no-ext-diff -U0 -- '*.py')
+if printf '%s\n' "$changes" | grep -E '^\+[^+]' |
+    grep -Eq 'DEBUG|breakpoint[[:space:]]*\('; then
+    echo "Blocked: remove DEBUG or breakpoint() from staged Python."
+    exit 1
+fi
+echo "Pre-commit check passed."
