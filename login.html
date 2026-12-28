@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git lab sign-in demo</title>
+  <style>
+    body { background:#f2f6fa; color:#182942; font: 1rem/1.5 system-ui; }
+    main { max-width: 24rem; margin: 6vh auto; padding: 2rem; background:white;
+           border: 1px solid #ced9e3; border-radius: 1rem; }
+    h1 { margin:0; }
+    form { display:grid; gap:.6rem }
+    input,button { padding:.65rem; border-radius:.4rem; font:inherit; }
+    input { border:1px solid #697989; margin-bottom:.5rem; }
+    button { border:none; background:#165445; color:white; cursor:pointer; }
+    :focus-visible { outline:3px solid #3a71ce; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sign in</h1>
+    <p>Practice form only. Enter sample data.</p>
+    <form>
+      <label for="user">Username</label>
+      <input id="user" type="text" autocomplete="off" required>
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="off" required>
+      <button type="submit">Sign in</button>
+      <output role="status"></output>
+    </form>
+  </main>
+  <script>
+    document.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      document.querySelector('output').textContent = 'Demo complete. No data was sent.';
+    });
+  </script>
+</body>
+</html>
