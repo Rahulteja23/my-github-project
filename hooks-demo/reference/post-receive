@@ -1,0 +1,6 @@
+#!/bin/sh
+while read -r old new ref; do
+  if [ "$ref" = refs/heads/main ]; then
+    echo "Received main at $(git rev-parse --short "$new")"
+  fi
+done
