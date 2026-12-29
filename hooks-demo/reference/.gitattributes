@@ -1,0 +1,4 @@
+pre-commit text eol=lf
+commit-msg text eol=lf
+post-receive text eol=lf
+run.sh text eol=lf
